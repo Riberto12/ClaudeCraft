@@ -1,0 +1,25 @@
+{
+  "name": "Warcraft Blocks Dev",
+  "image": "mcr.microsoft.com/devcontainers/universal:2",
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "20"
+    },
+    "ghcr.io/devcontainers/features/python:1": {
+      "version": "3.11"
+    }
+  },
+  "postCreateCommand": "cd client && npm install && cd ../server && pip install -r requirements.txt",
+  "forwardPorts": [5173, 8000, 6379],
+  "portsAttributes": {
+    "5173": {
+      "label": "Frontend (Vite)"
+    },
+    "8000": {
+      "label": "Backend (FastAPI)"
+    },
+    "6379": {
+      "label": "Redis"
+    }
+  }
+}
